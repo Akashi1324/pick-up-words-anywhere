@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Pick Up Words Anywhere</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#word-input">Skip to word lookup</a>
+  <div class="app-shell">
+    <div class="language-tabs" role="group" aria-label="Choose a notebook">
+      <button id="notebook-en" type="button" aria-pressed="true" aria-controls="main">English notebook</button>
+      <button id="notebook-ja" type="button" aria-pressed="false" aria-controls="main">Japanese notebook</button>
+    </div>
+    <form id="lookup-form" class="lookup-form">
+      <label class="sr-only" for="word-input">Enter an English or Japanese word</label>
+      <input id="word-input" name="word" type="text" maxlength="160" placeholder="Enter an English or Japanese word" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      <select id="lookup-language" aria-label="Lookup language">
+        <option value="auto">Auto-detect</option>
+        <option value="en">English</option>
+        <option value="ja">Japanese</option>
+      </select>
+      <button id="lookup-button" type="submit" disabled>Look up and save</button>
+    </form>
+    <p id="lookup-feedback" class="feedback" role="status" aria-live="polite"></p>
+    <div id="source-status-row" class="source-status-row"><span id="source-status" role="status">Connecting to dictionaries…</span><button id="refresh-status" class="link-button" type="button" hidden>Retry</button></div>
+    <main id="main">
+      <div class="toolbar">
+        <label class="date-control"><span>Archive</span><select id="archive-date" aria-label="Browse entries by date"></select></label>
+        <select id="lookup-source" aria-label="Filter by lookup source">
+          <option value="">All sources</option>
+          <option value="zotero">Zotero</option>
+          <option value="chrome">Chrome</option>
+          <option value="word">Word</option>
+          <option value="powerpoint">PowerPoint</option>
+          <option value="manual">Manual lookup</option>
+          <option value="unknown">Unknown</option>
+        </select>
+        <label class="history-control"><span class="sr-only">Search this source across all dates</span><input id="history-search" type="search" placeholder="Search history" autocomplete="off"></label>
+        <span id="collection-count" class="collection-count"></span>
+        <div class="export-controls"><span id="export-label">Export day</span><a id="export-md" href="#">Markdown</a><a id="export-json" href="#">JSON</a></div>
+      </div>
+      <p id="list-error" class="feedback error" role="alert" hidden></p>
+      <div id="word-tabs" class="word-tabs" role="group" aria-label="Saved words"></div>
+      <p id="entry-action-feedback" class="feedback" role="status" aria-live="polite"></p>
+      <article id="entry-view" class="entry-view" aria-live="polite"></article>
+      <p id="empty-state" class="empty-state" hidden>No words saved on this date.</p>
+      <details id="trash-section" class="trash-section">
+        <summary>Deleted entries</summary>
+        <p id="trash-status" class="feedback" role="status"></p>
+        <ul id="trash-list" class="trash-list"></ul>
+      </details>
+    </main>
+  </div>
+</body>
+</html>

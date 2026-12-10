@@ -1,0 +1,27 @@
+{
+  "oxford": {
+    "mdx": "dictionaries/oxford.mdx"
+  },
+  "cobuild": {
+    "mdx": "dictionaries/cobuild.mdx"
+  },
+  "odp": {
+    "mdx": "dictionaries/odp.mdx"
+  },
+  "kojien": {
+    "mdx": "dictionaries/kojien.mdx",
+    "mdd": "dictionaries/kojien.mdd"
+  },
+  "shinmeikai": {
+    "mdx": "dictionaries/shinmeikai.mdx",
+    "mdd": "dictionaries/shinmeikai.mdd"
+  },
+  "shogakukan": {
+    "mdx": "dictionaries/shogakukan.mdx",
+    "mdd": "dictionaries/shogakukan.mdd"
+  },
+  "yuhikaku": {
+    "mdx": "dictionaries/yuhikaku.mdx",
+    "mdd": "dictionaries/yuhikaku.mdd"
+  }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pick Up Words Anywhere</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" type="module"></script>
+</head>
+<body>
+  <form id="lookup-form">
+    <label for="word">English or Japanese word or phrase</label>
+    <div class="input-row">
+      <input id="word" type="text" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Enter a word or phrase" required autofocus>
+      <button id="submit" type="submit">Look up &amp; save</button>
+    </div>
+  </form>
+  <p class="hint">The result opens in your notebook.</p>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="actions"><button id="open-notebook" class="text-button" type="button">Open notebook</button><a href="help.html" target="_blank" rel="noreferrer">Connection help</a></div>
+</body>
+</html>

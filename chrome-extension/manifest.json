@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA25vPBPKz4lXy1cE+Fl9wLurqA4irg3VeoAWp2LDyMOOuXDrVuDcxAiQQufYMhS19jCZXAg8gLuAMMgus6BnWR9157bvdHOZlEu+BtYMAXA8O2pqnzbb8Uf2iJ2wxEBB7w0ZVoBdYXVaXZyBeE/j+GiVrDyUQwGbj8UQK2jPngEGq8L8COZzHXfwpnAgbp8YoDZctq8yLsE3jjseBGpauX5y9LBhn+Hk/w8b6mztUEqvBRGrg5RxNEZDfNCe5b+IPa7LqnLA+xebCN2iR5frTO60rvLvyQ2Ok4HXhWFZhr0uUGquofvLYAPMRgtc+RhgBZ8BtOxIUXqjG8Sz/kRy9HQIDAQAB",
+  "name": "Pick Up Words Anywhere",
+  "version": "0.3.1",
+  "description": "Look up selected English and Japanese words with your local dictionaries and save them to your notebook.",
+  "permissions": [
+    "contextMenus"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Pick Up Words Anywhere",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:8774; base-uri 'none'; form-action 'none'"
+  },
+  "host_permissions": [
+    "http://127.0.0.1:8774/*"
+  ]
+}
