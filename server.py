@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 from urllib.request import build_opener, ProxyHandler
 
+from dictionary_store import DictionaryError
 from notebook import (Notebook, TIMEZONE, LOOKUP_SOURCE_LABELS, safe_date, markdown,
                       japanese_word, lookup_language, notebook_language, validate_lookup_source)
 
@@ -37,6 +38,8 @@ class Application:
         self.japanese_error = None
 
     def initialize(self):
+        self.ready = False
+        self.index_error = None
         try:
             statuses = self.store.ensure_index()
             self.ready = any(source['ready'] for source in statuses)
@@ -48,7 +51,8 @@ class Application:
             self.index_error = 'Could not prepare the dictionary index. Check file permissions and disk space, then restart.'
 
     def initialize_japanese(self):
-        from dictionary_store import DictionaryError
+        self.japanese_ready = False
+        self.japanese_error = None
         try:
             from japanese_dictionary import JapaneseDictionaryService
             self.japanese = JapaneseDictionaryService(base=self.base)
@@ -231,8 +235,10 @@ def handler(app):
                 return self.respond(400,{'error':str(exc)})
             except LookupError as exc:
                 return self.respond(404,{'error':str(exc).strip("'")})
-            except RuntimeError as exc:
+            except DictionaryError as exc:
                 return self.respond(503,{'error':str(exc)})
+            except RuntimeError:
+                return self.respond(503,{'error':'Could not read the dictionary. Check its file and local index, then restart.'})
             except Exception:
                 return self.respond(500,{'error':'Could not read or save the entry. Check the dictionary paths and available disk space.'})
 
