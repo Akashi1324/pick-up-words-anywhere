@@ -1,0 +1,24 @@
+# Personal dictionaries, paths, saved cards and generated indexes
+/dictionaries/
+/dictionaries.json
+/data/
+/artifacts/
+*.mdx
+*.mdd
+*.sqlite*
+*.db
+*.log
+.env
+.env.*
+
+# Machine-specific builds and local environments
+/.venv/
+__pycache__/
+*.py[cod]
+*.xpi
+*.app/
+*.workflow/
+/zotero-plugin/dist/
+node_modules/
+.DS_Store
+/.pytest_cache/
